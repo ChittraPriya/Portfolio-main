@@ -19,7 +19,7 @@ const Certificates = ({ darkMode }) => {
   return (
     <section
       id="certificates"
-      className={`px-6 py-16 ${
+      className={`scroll-mt-24 px-6 py-16 ${
         darkMode
           ? "bg-gray-900 text-white"
           : "bg-gray-100 text-black"

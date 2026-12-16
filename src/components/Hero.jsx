@@ -1,89 +1,74 @@
-import { Star, Download } from "lucide-react";
-import github from "../assets/github.png";
+import { Download, Star } from "lucide-react";
+import { useReducedMotion } from "framer-motion";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 import {
-  SiExpressdotcom,
+  SiExpress,
   SiMongodb,
   SiNodedotjs,
   SiReact,
   SiTailwindcss,
 } from "react-icons/si";
-import image from "../assets/image2.png";
 import { TypeAnimation } from "react-type-animation";
+import image from "../assets/image2.webp";
+import { CONTACT } from "../data/site";
 
 const Hero = ({ darkMode }) => {
-  const darkTheme = {
-    textPrimary: "text-white",
-    textSecondary: "text-gray-300",
-    bg: "bg-gray-900",
-    buttonPrimary: "bg-orange-500 hover:bg-orange-600 text-white",
-    buttonSecondary:
-      "border-2 border-orange-500 text-white hover:bg-orange-600",
-  };
-
-  const lightTheme = {
-    textPrimary: "text-gray-900",
-    textSecondary: "text-gray-700",
-    bg: "bg-white",
-    buttonPrimary: "bg-orange-500 hover:bg-orange-600 text-white",
-    buttonSecondary:
-      "border-2 border-orange-500 text-gray-800 hover:bg-orange-500 hover:text-white",
-  };
-
-  const theme = darkMode ? darkTheme : lightTheme;
+  const reduceMotion = useReducedMotion();
+  const theme = darkMode
+    ? { textPrimary: "text-white", textSecondary: "text-gray-300", bg: "bg-gray-900" }
+    : { textPrimary: "text-gray-900", textSecondary: "text-gray-700", bg: "bg-white" };
 
   const scrollToSection = (id) => {
     const section = document.getElementById(id);
-    section?.scrollIntoView({ behavior: "smooth" });
+    section?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
   };
 
   return (
-    <section className={`min-h-screen flex items-center ${theme.bg}`}>
-      <div className="max-w-7xl mx-auto px-6 py-20 w-full">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* LEFT */}
+    <section id="home" className={`flex min-h-screen items-center scroll-mt-24 ${theme.bg}`}>
+      <div className="mx-auto w-full max-w-7xl px-6 py-24">
+        <div className="grid items-center gap-12 lg:grid-cols-2">
           <div>
-            {/* NAME */}
-            <h2 className={`text-xl mb-2 ${theme.textSecondary}`}>Hi, I'm</h2>
+            <p className={`mb-2 text-xl ${theme.textSecondary}`}>Hi, I&apos;m</p>
 
-            <h1
-              className={`text-4xl md:text-6xl font-bold mb-4 ${theme.textPrimary}`}
-            >
-              Chittra Priya
+            <h1 className={`mb-4 text-4xl font-bold md:text-6xl ${theme.textPrimary}`}>
+              {CONTACT.name}
             </h1>
 
-            {/* BADGE */}
-            <div className="inline-flex items-center gap-2 px-4 py-2 mb-6 bg-orange-500/10 border border-orange-500/20 rounded-full">
-              <Star className="w-4 h-4 text-orange-500" />
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-orange-500/20 bg-orange-500/10 px-4 py-2">
+              <Star className="h-4 w-4 text-orange-500" aria-hidden="true" />
               <span className={`text-sm ${theme.textSecondary}`}>
-                <TypeAnimation
-                  sequence={[
-                    "MERN Stack Developer",
-                    2000,
-                    "React & Next.js Developer",
-                    2000,
-                    "Building Scalable Web Apps",
-                    2000,
-                    "Full Stack Developer",
-                    2000,
-                  ]}
-                  speed={50}
-                  repeat={Infinity}
-                />
+                {reduceMotion ? (
+                  "MERN Stack Developer"
+                ) : (
+                  <TypeAnimation
+                    sequence={[
+                      "MERN Stack Developer",
+                      2000,
+                      "React & Next.js Developer",
+                      2000,
+                      "Building Scalable Web Apps",
+                      2000,
+                      "Full Stack Developer",
+                      2000,
+                    ]}
+                    speed={50}
+                    repeat={Infinity}
+                  />
+                )}
               </span>
             </div>
 
-            {/* DESCRIPTION */}
             <p className={`mb-8 max-w-xl ${theme.textSecondary}`}>
-              I build responsive full-stack applications, reusable UI components
-              and AI-powered integrations using React, Next.js, Node.js, Express
+              I build responsive full-stack applications, reusable UI components,
+              and AI-powered integrations using React, Next.js, Node.js, Express,
               and MongoDB.
             </p>
 
-            {/* BUTTONS */}
-            <div className="flex gap-3 mb-8 flex-wrap">
+            <div className="mb-8 flex flex-wrap gap-3">
               <button
+                type="button"
                 onClick={() => scrollToSection("projects")}
-                className="bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-lg transition"
+                className="rounded-lg bg-orange-500 px-6 py-3 text-white transition hover:bg-orange-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500"
               >
                 View Projects
               </button>
@@ -92,138 +77,96 @@ const Hero = ({ darkMode }) => {
                 href="/resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 border-2 border-orange-500 px-6 py-3 rounded-lg text-orange-500 hover:bg-orange-500 hover:text-white transition"
+                className="inline-flex items-center gap-2 rounded-lg border-2 border-orange-500 px-6 py-3 text-orange-500 transition hover:bg-orange-500 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500"
               >
-                <Download size={18} />
-                Download Résumé
+                <Download size={18} aria-hidden="true" />
+                Download Resume
               </a>
 
               <button
+                type="button"
                 onClick={() => scrollToSection("contact")}
-                className="bg-white hover:bg-orange-50 text-orange-500 px-6 py-3 rounded-lg transition border-2 border-orange-500"
+                className="rounded-lg border-2 border-orange-500 bg-white px-6 py-3 text-orange-500 transition hover:bg-orange-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 dark:bg-transparent dark:text-orange-400 dark:hover:bg-orange-500/10"
               >
                 Contact Me
               </button>
             </div>
 
-            {/* SOCIAL LINKS */}
-            <div className="flex gap-2 flex-wrap">
+            <div className="flex flex-wrap gap-3">
               <a
-                href="https://github.com/ChittraPriya"
+                href={CONTACT.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 bg-white dark:bg-gray-800 px-4 py-3 rounded-lg text-white transition hover:bg-black"
+                className="inline-flex items-center gap-2 rounded-lg bg-gray-900 px-4 py-3 text-white transition hover:bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 dark:bg-gray-800"
               >
-                <img
-                  src={github}
-                  alt="GitHub"
-                  className="w-5 h-5"
-                />
+                <FaGithub className="h-5 w-5" aria-hidden="true" />
                 GitHub
-                <span className="sr-only">GitHub</span>
               </a>
 
               <a
-                href="https://www.linkedin.com/in/chittra-priya-k-136b77134/"
+                href={CONTACT.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 bg-white dark:bg-gray-800 px-4 py-3 rounded-lg text-white transition hover:bg-red-500"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#0A66C2] px-4 py-3 text-white transition hover:bg-[#0958a8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500"
               >
-                <span className="flex -translate-y-0.5 rtl:rotate-180" aria-hidden="true">
-                  <svg
-                    className="w-5 h-5 text-blue-500"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                  >
-                    <path d="M16 8a6 6 0 0 1 6 6v1H8v-1a6 6 0 0 1 6-6Zm1.116 3.941l1.55 1.55a3.837 3.837 0 0 1-5.363 5.363l-1.55-1.55A9.835 9.835 0 0 0 18 8a9.835 9.835 0 0 0-6.884 1.116l1.065 1.065a3.837 3.837 0 0 1-5.364 5.364l-1.55 1.55A3.838 3.838 0 0 1 5 16a3.838 3.838 0 0 1-1.884-1.884l1.55-1.55A9.835 9.835 0 0 0 3.116 3.116l1.55 1.55a3.837 3.837 0 0 1 5.363 5.363l1.116-1.116ZM8 14a6 6 0 0 0 6 6v1H8v-1a6 6 0 0 0-6-6Zm7.543-5.857a1 1 0 0 1 0 1.414l.707.707a1 1 0 1 1-1.414-1.414l-.707.707a1 1 0 0 1-1.414-1.414l.707-.707a1 1 0 0 1 1.414 0Z" />
-                  </svg>
-                </span>
+                <FaLinkedin className="h-5 w-5" aria-hidden="true" />
                 LinkedIn
-                <span className="sr-only">LinkedIn</span>
               </a>
             </div>
 
-            {/* STATS */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-10">
+            <div className="mt-10 grid grid-cols-2 gap-6 md:grid-cols-4">
               <div className="text-center">
-                <h3 className={`text-2xl font-bold ${theme.textPrimary}`}>
-                  6+
-                </h3>
-                <p className={`text-sm ${theme.textSecondary}`}>
-                  Months Internship Experience
-                </p>
+                <p className={`text-2xl font-bold ${theme.textPrimary}`}>MERN</p>
+                <p className={`text-sm ${theme.textSecondary}`}>Full-Stack Focus</p>
               </div>
-
               <div className="text-center">
-                <h3 className={`text-2xl font-bold ${theme.textPrimary}`}>
-                  10+
-                </h3>
-                <p className={`text-sm ${theme.textSecondary}`}>
-                  Projects Completed
-                </p>
+                <p className={`text-2xl font-bold ${theme.textPrimary}`}>AI</p>
+                <p className={`text-sm ${theme.textSecondary}`}>Product Integrations</p>
               </div>
-
               <div className="text-center">
-                <h3 className={`text-2xl font-bold ${theme.textPrimary}`}>
-                  15+
-                </h3>
-                <p className={`text-sm ${theme.textSecondary}`}>
-                  Technologies Learned
-                </p>
+                <p className={`text-2xl font-bold ${theme.textPrimary}`}>UI</p>
+                <p className={`text-sm ${theme.textSecondary}`}>Responsive Interfaces</p>
               </div>
-
               <div className="text-center">
-                <h3 className={`text-2xl font-bold text-orange-500`}>100%</h3>
-                <p className={`text-sm ${theme.textSecondary}`}>
-                  Passion for Development
-                </p>
+                <p className="text-2xl font-bold text-orange-500">Open</p>
+                <p className={`text-sm ${theme.textSecondary}`}>to Opportunities</p>
               </div>
             </div>
           </div>
-          {/* Right Column - Image + Floating Icons */}
-          <div className="flex justify-center items-center">
-            <div className="relative w-[320px] md:w-[400px] aspect-square">
-              {/* SUBTLE ENTRANCE ANIMATION INSTEAD OF CONTINUOUS SPIN */}
-              <div
-                className="absolute -inset-[3px] rounded-none"
-                style={{
-                  animation: "fadeInUp 0.6s ease-out forwards",
-                }}
-              >
-                <div
-                  className="w-full h-full bg-[conic-gradient(from_0deg,transparent_20%,orange_20%,transparent_20%)]"
-                  style={{ transform: "rotate(-90deg)" }}
-                />
+
+          <div className="flex items-center justify-center">
+            <div className="relative aspect-square w-[320px] md:w-[400px]">
+              <div className="absolute -inset-[3px]" style={{ animation: reduceMotion ? "none" : "fadeInUp 0.6s ease-out forwards" }}>
+                <div className="h-full w-full bg-[conic-gradient(from_0deg,transparent_20%,#f97316_20%,transparent_45%)]" style={{ transform: "rotate(-90deg)" }} />
               </div>
-
-              {/* INNER MASK (this hides center, keeps only border visible) */}
-              <div className="absolute inset-[3px] bg-white dark:bg-black"></div>
-
-              {/* IMAGE */}
-              <div className="relative rounded-2xl w-full h-full overflow-hidden">
+              <div className="absolute inset-[3px] bg-white dark:bg-black" />
+              <div className="relative h-full w-full overflow-hidden rounded-2xl">
                 <img
                   src={image}
-                  alt="developer"
-                  className="w-full h-full object-cover"
+                  alt="Chittra Priya - Full Stack Developer"
+                  className="h-full w-full object-cover"
+                  width="800"
+                  height="800"
+                  fetchPriority="high"
+                  decoding="async"
                 />
               </div>
 
-              {/* FLOATING ICONS */}
-              <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-3 bg-white/80 dark:bg-black/50 backdrop-blur px-3 py-2 rounded-full shadow-md z-10">
-                <div className="w-6 h-6 flex items-center justify-center hover:scale-110 transition-transform duration-300">
-                  <SiReact className="text-blue-500 text-2xl" />
+              <div className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 gap-3 rounded-full bg-white/85 px-3 py-2 shadow-md backdrop-blur dark:bg-black/60">
+                <div className="flex h-6 w-6 items-center justify-center">
+                  <SiReact className="text-2xl text-cyan-500" aria-label="React" />
                 </div>
-                <div className="w-6 h-6 flex items-center justify-center hover:scale-110 transition-transform duration-300">
-                  <SiNodedotjs className="text-green-600 text-2xl" />
+                <div className="flex h-6 w-6 items-center justify-center">
+                  <SiNodedotjs className="text-2xl text-green-600" aria-label="Node.js" />
                 </div>
-                <div className="w-6 h-6 flex items-center justify-center hover:scale-110 transition-transform duration-300">
-                  <SiExpressdotcom className="text-orange-600 dark:text-orange-400 text-2xl" />
+                <div className="flex h-6 w-6 items-center justify-center">
+                  <SiExpress className="text-2xl text-gray-700 dark:text-gray-200" aria-label="Express" />
                 </div>
-                <div className="w-6 h-6 flex items-center justify-center hover:scale-110 transition-transform duration-300">
-                  <SiTailwindcss className="text-sky-500 text-2xl" />
+                <div className="flex h-6 w-6 items-center justify-center">
+                  <SiTailwindcss className="text-2xl text-sky-500" aria-label="Tailwind CSS" />
                 </div>
-                <div className="w-6 h-6 flex items-center justify-center hover:scale-110 transition-transform duration-300">
-                  <SiMongodb className="text-green-500 text-2xl" />
+                <div className="flex h-6 w-6 items-center justify-center">
+                  <SiMongodb className="text-2xl text-green-500" aria-label="MongoDB" />
                 </div>
               </div>
             </div>

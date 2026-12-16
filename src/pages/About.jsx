@@ -8,10 +8,10 @@ import {
 
 const About = ({ darkMode }) => {
   const stats = [
-    { value: "10+", label: "Technologies" },
-    { value: "7+", label: "MERN Projects" },
-    { value: "500+", label: "Hours Coding" },
-    { value: "100%", label: "Learning Mindset" },
+    { value: "MERN", label: "Full-Stack Focus" },
+    { value: "UI + API", label: "Frontend & Backend" },
+    { value: "AI", label: "Integrations" },
+    { value: "Open", label: "To Opportunities" },
   ];
 
   const cards = [
@@ -40,7 +40,7 @@ const About = ({ darkMode }) => {
   return (
     <section
       id="about"
-      className={`min-h-screen px-6 py-20 flex items-center justify-center transition-all duration-500 ${
+      className={`min-h-screen scroll-mt-24 px-6 py-20 flex items-center justify-center transition-all duration-500 ${
         darkMode
           ? "bg-gray-900 text-white"
           : "bg-gray-50 text-gray-900"
@@ -65,12 +65,10 @@ const About = ({ darkMode }) => {
           </p>
 
           <p className="max-w-3xl mx-auto text-sm md:text-base leading-relaxed opacity-90">
-            My expertise includes frontend and backend development using React.js, Node.js, Express.js, and MongoDB. I have built projects such as authentication systems, hotel booking platforms, movie ticket booking applications, AI chatbot integrations, and feedback management systems with role-based access control.
+            I work across frontend and backend development using React.js, Node.js, Express.js, and MongoDB. My projects include authentication systems, booking platforms, AI-powered tools, and workflow-focused web applications.
           </p>
           <p className="max-w-3xl mx-auto text-sm md:text-base leading-relaxed opacity-90">
-            I’m committed to writing clean, maintainable code and building applications that provide smooth user experiences. Along with technical development, I enjoy problem-solving, learning new technologies, and contributing creative ideas to projects.
-When I’m not coding, I spend time exploring UI/UX trends, improving my MERN stack skills, working on portfolio projects, and learning modern development tools and best practices.
-          </p>
+            I focus on clean, maintainable code and smooth user experiences. I enjoy solving problems, learning new technologies, and turning ideas into practical products.          </p>
         </motion.div>
 
         {/* Stats */}

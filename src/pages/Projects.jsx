@@ -1,289 +1,252 @@
-import { useEffect, useState } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import realnews from "../assets/Project9.png";
-import carImage from "../assets/Project10.png";
-import resumeImage from "../assets/Project11.png";
-import expence from "../assets/Project7.png";
-import invoice from "../assets/Project8.png";
-import secureNotes from "../assets/securenotes.png";
-import tripora from "../assets/Tripora.png";
-import { ExternalLink } from "lucide-react";
-import { RiGithubFill } from "react-icons/ri";
+﻿import { useEffect, useMemo, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ExternalLink, Layers, X } from "lucide-react";
+import { FaGithub } from "react-icons/fa";
+import { projects, PROJECT_FILTERS } from "../data/projects";
+
+const ProjectCard = ({ project, darkMode, reduceMotion, onPreview }) => {
+  const hasLive = Boolean(project.live && project.live.startsWith("https://"));
+
+  return (
+    <motion.article
+      layout
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.35 }}
+      className={`group flex h-full flex-col overflow-hidden rounded-2xl border shadow-lg transition-shadow duration-300 hover:shadow-2xl hover:shadow-orange-500/10 ${
+        darkMode ? "border-white/10 bg-gray-800/90" : "border-gray-200 bg-white"
+      }`}
+    >
+      <div className="relative overflow-hidden">
+        {project.image ? (
+          <button
+            type="button"
+            onClick={() => onPreview(project)}
+            className="block w-full cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500"
+            aria-label={`Preview ${project.title} screenshot`}
+          >
+            <img
+              src={project.image}
+              alt={`${project.title} screenshot`}
+              loading="lazy"
+              decoding="async"
+              width="1200"
+              height="675"
+              className="h-52 w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+          </button>
+        ) : (
+          <div className={`flex h-52 w-full items-center justify-center bg-gradient-to-br ${darkMode ? "from-orange-500/20 via-gray-800 to-emerald-500/10" : "from-orange-100 via-white to-emerald-50"}`}>
+            <div className="text-center">
+              <div className={`mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl ${darkMode ? "bg-white/10 text-orange-300" : "bg-orange-100 text-orange-600"}`}>
+                <Layers className="h-6 w-6" aria-hidden="true" />
+              </div>
+              <p className={`text-sm font-medium ${darkMode ? "text-gray-200" : "text-gray-700"}`}>{project.title}</p>
+              <p className={`text-xs ${darkMode ? "text-gray-400" : "text-gray-500"}`}>Screenshot coming soon</p>
+            </div>
+          </div>
+        )}
+
+        <div className="absolute left-3 top-3 flex gap-2">
+          <span className="rounded-full bg-black/60 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-white backdrop-blur">
+            {project.category}
+          </span>
+          {project.featured && (
+            <span className="rounded-full bg-orange-500/90 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-white">
+              Featured
+            </span>
+          )}
+        </div>
+      </div>
+
+      <div className="flex flex-1 flex-col p-5">
+        <p className={`text-xs font-semibold uppercase tracking-[0.18em] ${darkMode ? "text-orange-300" : "text-orange-600"}`}>
+          {project.subtitle}
+        </p>
+        <h3 className="mt-2 text-xl font-semibold">{project.title}</h3>
+        <p className={`mt-3 text-sm leading-relaxed ${darkMode ? "text-gray-300" : "text-gray-600"}`}>
+          {project.description}
+        </p>
+
+        <details className={`mt-4 rounded-xl border px-4 py-3 ${darkMode ? "border-white/10 bg-white/[0.03]" : "border-gray-200 bg-gray-50"}`}>
+          <summary className="cursor-pointer list-none text-sm font-medium text-orange-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500">
+            Case study
+          </summary>
+          <div className={`mt-3 space-y-2 text-sm ${darkMode ? "text-gray-300" : "text-gray-600"}`}>
+            <p><span className="font-semibold text-inherit">Problem:</span> {project.caseStudy.problem}</p>
+            <p><span className="font-semibold text-inherit">Solution:</span> {project.caseStudy.solution}</p>
+            <p><span className="font-semibold text-inherit">Outcome:</span> {project.caseStudy.outcome}</p>
+          </div>
+        </details>
+
+        <div className="mt-4 flex flex-wrap gap-2" aria-label="Technologies used">
+          {project.tech.map((tech) => (
+            <span
+              key={tech}
+              className={`rounded-full px-2.5 py-1 text-xs ${
+                darkMode ? "bg-white/8 text-gray-200 ring-1 ring-white/10" : "bg-orange-50 text-gray-700 ring-1 ring-orange-100"
+              }`}
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
+
+        <div className="mt-5 flex flex-wrap gap-3">
+          <motion.a
+            href={project.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            whileHover={reduceMotion ? undefined : { y: -2 }}
+            whileTap={{ scale: 0.98 }}
+            className="inline-flex items-center gap-2 rounded-lg bg-gray-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-orange-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 dark:bg-black"
+          >
+            <FaGithub size={16} aria-hidden="true" />
+            GitHub
+          </motion.a>
+
+          {hasLive ? (
+            <motion.a
+              href={project.live}
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={reduceMotion ? undefined : { y: -2 }}
+              whileTap={{ scale: 0.98 }}
+              className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+            >
+              <ExternalLink size={16} aria-hidden="true" />
+              Live Demo
+            </motion.a>
+          ) : (
+            <span className={`inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium ${darkMode ? "bg-white/5 text-gray-400 ring-1 ring-white/10" : "bg-gray-100 text-gray-500 ring-1 ring-gray-200"}`}>
+              <ExternalLink size={16} aria-hidden="true" />
+              Demo on request
+            </span>
+          )}
+        </div>
+      </div>
+    </motion.article>
+  );
+};
 
 const Projects = ({ darkMode }) => {
   const [preview, setPreview] = useState(null);
+  const [filter, setFilter] = useState("All");
   const reduceMotion = useReducedMotion();
 
-  useEffect(() => {
-    if (!preview) return;
+  const filtered = useMemo(
+    () => (filter === "All" ? projects : projects.filter((p) => p.category === filter)),
+    [filter],
+  );
 
+  useEffect(() => {
+    if (!preview) return undefined;
     const handleKeyDown = (e) => {
       if (e.key === "Escape") setPreview(null);
     };
-
     document.addEventListener("keydown", handleKeyDown);
+    const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = "";
+      document.body.style.overflow = previousOverflow;
     };
   }, [preview]);
-
-  // 💥 Ripple Effect
-  const createRipple = (event) => {
-    const card = event.currentTarget;
-
-    const circle = document.createElement("span");
-    const diameter = Math.max(card.clientWidth, card.clientHeight);
-    const radius = diameter / 2;
-
-    circle.style.width = circle.style.height = `${diameter}px`;
-    circle.style.left = `${event.clientX - card.offsetLeft - radius}px`;
-    circle.style.top = `${event.clientY - card.offsetTop - radius}px`;
-    circle.classList.add("ripple");
-
-    const ripple = card.getElementsByClassName("ripple")[0];
-    if (ripple) ripple.remove();
-
-    card.appendChild(circle);
-  };
-
-  const projects = [
-    
-    {
-      id: 7,
-      title: "✈️ Tripora – Travel & Booking Platform",
-      description:
-        "Modern travel and booking platform for discovering destinations, hotels, packages, and booking flights, trains, and buses.",
-      tech: ["React", "Vite", "Firebase", "Express.js", "Node.js", "Framer Motion"],
-      github: "https://github.com/ChittraPriya/Tripora-Travel",
-      image: tripora,
-      live: "https://triporatravel.netlify.app/",
-      liveLabel: "Live Demo",
-    },
-    {
-      id: 6,
-      title: "📝 Secure Notes",
-      description:
-        "Secure collaborative notes and workspace application with Clerk authentication, Prisma, PostgreSQL, collaboration, and protected share links.",
-      tech: ["Next.js", "Clerk", "Prisma", "PostgreSQL", "TypeScript", "Tailwind CSS"],
-      github: "https://github.com/ChittraPriya/securenotes",
-      image: secureNotes,
-      live: "https://securenotes-lilac.vercel.app/",
-      liveLabel: "Live Demo",
-    },
-    {
-      id: 1,
-      title: "📰 Realtime News App (MERN)",
-      description:
-        "A full-stack MERN application that delivers real-time news updates using external APIs.",
-      tech: ["MongoDB", "Express", "React", "Node.js"],
-      github: "https://github.com/ChittraPriya/Real-TimeNews-App",
-      image: realnews,
-      live: "https://real-timenews.netlify.app/",
-    },
-    {
-      id: 2,
-      title: "📄 AI Resume Generator",
-      description:
-        "AI-powered MERN stack resume builder with real-time preview and Gemini AI.",
-      tech: ["MERN", "Tailwind", "JWT", "Gemini AI"],
-      github: "https://github.com/ChittraPriya/ResumeBuilder",
-      image: resumeImage,
-      live: "https://resume-builder-seven-beta-45.vercel.app/",
-    },
-    {
-      id: 3,
-      title: "🚗 Car Rental Booking System",
-      description:
-        "MERN stack car rental platform with booking, auth, and scalable backend.",
-      tech: ["MongoDB", "Express", "React", "Node.js"],
-      github: "https://github.com/ChittraPriya/Frontend-Cars",
-      image: carImage,
-      live: "https://carbookingrent.netlify.app/",
-    },
-    {
-      id: 4,
-      title: "💰 Expense Tracker",
-      description:
-        "React app to track income & expenses with real-time balance updates.",
-      tech: ["React", "Tailwind CSS"],
-      github: "https://github.com/ChittraPriya/SmartExpenseTracker",
-      image: expence,
-      live: "https://expense-tracker-cp.netlify.app/",
-    },
-    {
-      id: 5,
-      title: "🧾 Invoice Builder",
-      description:
-        "Dynamic invoice generator with itemized billing and download feature.",
-      tech: ["React", "Tailwind CSS"],
-      github: "https://github.com/ChittraPriya/InvoiceBuilder",
-      image: invoice,
-      live: "https://invoice-builder2-cp.netlify.app/",
-    },
-  ];
 
   return (
     <section
       id="projects"
-      className={`min-h-screen px-6 py-12 ${
-        darkMode ? "bg-gray-900 text-white" : "bg-gray-100 text-black"
-      }`}
+      className={`scroll-mt-24 px-6 py-24 ${darkMode ? "bg-gray-900 text-white" : "bg-gray-100 text-gray-900"}`}
     >
-      <h2 className="text-4xl font-bold text-center mb-12">
-        My<span className="text-orange-500"> Projects</span>
-      </h2>
+      <div className="mx-auto max-w-7xl">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className={`text-sm font-semibold uppercase tracking-[0.22em] ${darkMode ? "text-orange-300" : "text-orange-600"}`}>
+            Selected Work
+          </p>
+          <h2 className="mt-3 text-4xl font-bold tracking-tight md:text-5xl">
+            Projects & <span className="text-orange-500">Case Studies</span>
+          </h2>
+          <p className={`mt-4 text-base leading-relaxed ${darkMode ? "text-gray-300" : "text-gray-600"}`}>
+            Real-world builds focused on full-stack development, AI integration, and usable interfaces.
+          </p>
+        </div>
 
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {projects.map((project, index) => {
-          const link =
-            project.live !== "#" ? project.live : project.github;
-
-          return (
-            <motion.div
-              key={project.id}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 20 }}
-              viewport={{ once: false, amount: 0.2 }}
-              transition={{ duration: 0.5, delay: (index % 3) * 0.08 }}
-              whileHover={reduceMotion ? undefined : { scale: 1.04, y: -5 }}
-              whileTap={{ scale: 0.97 }}
-              onClick={(e) => {
-                createRipple(e);
-                window.open(link, "_blank");
-              }}
-              className={`relative cursor-pointer rounded-2xl overflow-hidden shadow-lg group transition-shadow duration-300 hover:shadow-2xl hover:shadow-orange-500/20 ${
-                darkMode ? "bg-gray-800" : "bg-white"
-              }`}
-            >
-              {/* IMAGE */}
-              <div
-                className="relative overflow-hidden cursor-zoom-in"
-                role="button"
-                tabIndex={0}
-                aria-label={`Preview image of ${project.title}`}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setPreview(project);
-                }}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    setPreview(project);
-                  }
-                }}
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-3" aria-label="Project filters">
+          {PROJECT_FILTERS.map((item) => {
+            const active = filter === item;
+            return (
+              <button
+                key={item}
+                type="button"
+                onClick={() => setFilter(item)}
+                aria-pressed={active}
+                className={`rounded-full px-4 py-2 text-sm font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 ${
+                  active
+                    ? "bg-orange-500 text-white shadow-lg shadow-orange-500/20"
+                    : darkMode
+                      ? "border border-white/10 bg-white/[0.04] text-gray-300 hover:border-orange-400/40 hover:text-white"
+                      : "border border-gray-200 bg-white text-gray-700 hover:border-orange-300 hover:text-orange-600"
+                }`}
               >
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-52 object-cover transition-transform duration-500 group-hover:scale-110"
-                />
+                {item}
+              </button>
+            );
+          })}
+        </div>
 
-                {/* Hover Overlay */}
-                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition"></div>
-              </div>
-
-              {/* CONTENT */}
-              <div className="p-4">
-                <h2 className="text-lg font-semibold">
-                  {project.title}
-                </h2>
-
-                <p className="text-sm opacity-80 mt-2">
-                  {project.description}
-                </p>
-
-                {/* TECH */}
-                <div className="flex flex-wrap gap-2 mt-3">
-                  {project.tech.map((tech, i) => (
-                    <motion.span
-                      key={i}
-                      whileHover={reduceMotion ? undefined : { scale: 1.1, y: -2 }}
-                      className={`text-xs px-2 py-1 rounded-full cursor-default transition-colors ${
-                        darkMode
-                          ? "bg-yellow-500/20 text-yellow-300 hover:bg-yellow-500/40"
-                          : "bg-gray-200 hover:bg-orange-200"
-                      }`}
-                    >
-                      {tech}
-                    </motion.span>
-                  ))}
-                </div>
-
-                {/* BUTTONS */}
-                <div className="flex justify-center gap-4 mt-4">
-                  <motion.a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(e) => e.stopPropagation()}
-                    whileHover={reduceMotion ? undefined : { scale: 1.05, y: -2 }}
-                    whileTap={{ scale: 0.95 }}
-                    className="flex items-center gap-2 bg-black text-white px-4 py-2 rounded-lg text-sm hover:bg-orange-500 transition"
-                  >
-                    <RiGithubFill size={16} />
-                    GitHub
-                  </motion.a>
-
-                  <motion.a
-                    href={project.live}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(e) => e.stopPropagation()}
-                    whileHover={reduceMotion ? undefined : { scale: 1.05, y: -2 }}
-                    whileTap={{ scale: 0.95 }}
-                    className={`flex items-center gap-2 text-white px-4 py-2 rounded-lg text-sm transition ${
-                      project.live === "#"
-                        ? "bg-gray-400 cursor-not-allowed"
-                        : "bg-green-500 hover:bg-green-600"
-                    }`}
-                  >
-                    <ExternalLink size={16} />
-                    {project.liveLabel || "Live"}
-                  </motion.a>
-                </div>
-              </div>
-            </motion.div>
-          );
-        })}
+        <motion.div layout className="mt-12 grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+          <AnimatePresence mode="popLayout">
+            {filtered.map((project) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                darkMode={darkMode}
+                reduceMotion={reduceMotion}
+                onPreview={setPreview}
+              />
+            ))}
+          </AnimatePresence>
+        </motion.div>
       </div>
 
-      {/* IMAGE LIGHTBOX */}
       <AnimatePresence>
         {preview && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
             onClick={() => setPreview(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 cursor-zoom-out"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
             role="dialog"
             aria-modal="true"
-            aria-label={`Image preview of ${preview.title}`}
+            aria-label={`Image preview: ${preview.title}`}
           >
-            <button
-              onClick={() => setPreview(null)}
-              aria-label="Close image preview"
-              className="absolute top-4 right-4 text-white text-3xl leading-none w-10 h-10 rounded-full bg-black/50 hover:bg-orange-500 transition"
-            >
-              &times;
-            </button>
-
-            <motion.img
-              src={preview.image}
-              alt={preview.title}
-              initial={{ opacity: 0, scale: 0.85 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.9 }}
-              transition={{ duration: 0.25 }}
-              onClick={(e) => e.stopPropagation()}
-              className="max-w-full max-h-[85vh] object-contain rounded-lg shadow-2xl cursor-default"
-            />
+            <div className="relative max-h-[90vh] w-full max-w-6xl" onClick={(e) => e.stopPropagation()}>
+              <div className="mb-3 flex items-center justify-between gap-4 text-white">
+                <div>
+                  <p className="text-sm text-white/70">{preview.subtitle}</p>
+                  <h3 className="text-lg font-semibold">{preview.title}</h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setPreview(null)}
+                  aria-label="Close preview"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-orange-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
+              <motion.img
+                src={preview.image}
+                alt={`${preview.title} screenshot`}
+                initial={reduceMotion ? false : { opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.98 }}
+                className="max-h-[80vh] w-full rounded-xl object-contain shadow-2xl"
+              />
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
